@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Roboflow Demo</title>
+
+    <meta name="viewport" content="width=640, user-scalable=no" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+        integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.20/lodash.min.js"
+        integrity="sha512-90vH1Z83AJY9DmlWa8WkjkV79yfS2n2Oxhsi2dZbIv0nC4E6m5AbH8Nh156kkM7JePmqD6tcZsfad1ueoaovww=="
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/async/3.2.0/async.min.js"
+        integrity="sha512-6K6+H87tLdCWvY5ml9ZQXLRlPlDEt8uXmtELhuJRgFyEDv6JvndWHg3jadJuBVGPEhhA2AAt+ROMC2V7EvTIWw=="
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/inferencejs"></script>
+
+    <link rel="stylesheet" href="/static/css/main.css">
+    <script src="/static/javascript/main.js"></script>
+</head>
+
+<body class="loading">
+    <button id="start-webcam" style="position: fixed; top: 10px; left: 10px; z-index: 100;">Start Webcam</button>
+    <video id="video" autoplay muted playsinline style="display: none;"></video>
+    <div id="fps"></div>
+    <div id="detected-classes" style="position: fixed; top: 10px; right: 10px; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px; max-width: 300px; font-size: 16px;">
+        <h3>Detected Classes:</h3>
+        <ul id="classes-list" style="list-style: none; padding: 0; margin: 0;"></ul>
+    </div>
+</body>
+
+</html>

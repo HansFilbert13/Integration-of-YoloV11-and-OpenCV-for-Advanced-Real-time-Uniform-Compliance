@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h2>Create Your Account</h2>
+            <p>Join us and experience the difference</p>
+        </div>
+
+        <!-- Flash messages block -->
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flashed-messages">
+              {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/signup">
+            <div class="input-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                </label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+                <span class="hint">We’ll never share your email.</span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i>
+                    Password
+                </label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+                <span class="hint">Use at least 8 characters, with a mix of letters and numbers.</span>
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-user-plus"></i>
+                Sign Up
+            </button>
+        </form>
+        <div class="form-footer">
+            <p>Already have an account? <a href="{{ url_for('login_page') }}">Log in here</a></p>
+        </div>
+    </div>
+</body>
+</html>
